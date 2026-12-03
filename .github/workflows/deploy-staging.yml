@@ -1,0 +1,61 @@
+# Publishes every branch (except main) as its own staging site:
+#   https://<user>.github.io/<repo>/<branch-name>/
+# Runs on every push to any branch, when a branch is deleted, or manually.
+name: Deploy staging sites
+
+on:
+  push:
+    branches: ['**']
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Put each branch in its own folder
+        run: |
+          mkdir -p _site
+          {
+            echo '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            echo '<meta name="robots" content="noindex, nofollow"><title>Staging sites</title></head>'
+            echo '<body style="font-family:system-ui,sans-serif;padding:40px;line-height:1.8"><h1>Staging sites</h1><ul>'
+          } > _site/index.html
+          for branch in $(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin); do
+            if [ "$branch" = "HEAD" ] || [ "$branch" = "main" ]; then continue; fi
+            mkdir -p "_site/$branch"
+            git archive "origin/$branch" | tar -x -C "_site/$branch"
+            rm -rf "_site/$branch/.github"
+            echo "<li><a href=\"$branch/\">$branch</a></li>" >> _site/index.html
+            echo "Added $branch"
+          done
+          echo '</ul></body></html>' >> _site/index.html
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

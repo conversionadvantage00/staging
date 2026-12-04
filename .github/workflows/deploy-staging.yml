@@ -29,22 +29,21 @@ jobs:
       - name: Put each branch in its own folder
         run: |
           mkdir -p _site
-          {
-            echo '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            echo '<meta name="robots" content="noindex, nofollow"><title>Staging sites</title></head>'
-            echo '<body style="font-family:system-ui,sans-serif;padding:40px;line-height:1.8"><h1>Staging sites</h1><ul>'
-          } > _site/index.html
           for branch in $(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin); do
             if [ "$branch" = "HEAD" ] || [ "$branch" = "main" ]; then continue; fi
             mkdir -p "_site/$branch"
             git archive "origin/$branch" | tar -x -C "_site/$branch"
             rm -rf "_site/$branch/.github"
-            echo "<li><a href=\"$branch/\">$branch</a></li>" >> _site/index.html
             echo "Added $branch"
           done
-          echo '</ul></body></html>' >> _site/index.html
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
           touch _site/.nojekyll
+
+      - name: Build the branded index page (always uses main's latest design)
+        run: |
+          mkdir -p /tmp/idx
+          git archive origin/main .github/staging-index | tar -x -C /tmp/idx
+          python3 /tmp/idx/.github/staging-index/build.py _site "${{ github.repository }}"
 
       - uses: actions/upload-pages-artifact@v3
         with:

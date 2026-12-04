@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F4">
+<title>staging hub · conversion advantage</title>
+<style>
+@font-face{font-family:"CA Display";src:url(_ca/Coolvetica-Regular.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"CA Text";src:url(_ca/NeueMontreal-Regular.otf) format("opentype");font-weight:300 400;font-display:swap}
+@font-face{font-family:"CA Text";src:url(_ca/NeueMontreal-Medium.otf) format("opentype");font-weight:500 600;font-display:swap}
+@font-face{font-family:"CA Mono";src:url(_ca/GeistMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--cream:#FAF7F4;--ink:#17181B;--slate:#505364;--mist:#EDEDED;--line:rgba(23,24,27,.12);--line-inv:rgba(250,247,244,.14);
+--grad:linear-gradient(90deg,#FD9D23 0%,#FF4A1D 25%,#F33189 50%,#C658ED 75%,#627AFF 100%);
+--display:"CA Display",ui-sans-serif,system-ui,sans-serif;--text:"CA Text",ui-sans-serif,system-ui,sans-serif;--mono:"CA Mono",ui-monospace,Menlo,monospace;
+--g:clamp(16px,3vw,40px);--r:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 15px/1.5 var(--text);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--slate)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,247,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;height:68px;padding:0 var(--g)}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand img{height:14px;width:auto;display:block}
+.brand .mono{padding-left:12px;border-left:1px solid var(--line)}
+.search{flex:1;max-width:560px;margin:0 auto;position:relative}
+.search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 70px 0 42px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(23,24,27,.06)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--slate);background:var(--cream)}
+.top-actions{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.ink{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn.ink:hover{transform:translateY(-1px)}
+.btn.key{position:relative;box-shadow:0 8px 24px -10px rgba(243,49,137,.6),-10px 6px 24px -14px rgba(253,157,35,.7),10px 6px 24px -14px rgba(98,122,255,.7)}
+
+/* stats */
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;padding:18px var(--g);border-bottom:1px solid var(--line)}
+.stat b{font:400 22px/1 var(--display);letter-spacing:-.03em;margin-right:6px;font-weight:600}
+
+/* carousel */
+.reel{background:var(--ink);color:var(--cream);padding:28px 0 34px}
+.reel-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--g) 16px}
+.reel-head h2{margin:0;font:600 clamp(28px,3vw,40px)/.9 var(--display);letter-spacing:-.035em}
+.arrows{display:flex;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-inv);background:transparent;color:var(--cream);cursor:pointer;transition:background .2s}
+.arrows button:hover{background:rgba(250,247,244,.1)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);padding:10px var(--g) 18px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.tile{position:relative;flex:0 0 clamp(280px,32vw,460px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#26272c;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;isolation:isolate}
+.tile:hover,.tile:focus-visible{transform:scale(1.035);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);outline:none}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,27,.35) 0%,rgba(23,24,27,0) 22%,rgba(23,24,27,.3) 40%,rgba(23,24,27,.9) 64%,rgba(23,24,27,.97));z-index:1}
+.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.tile h3{margin:4px 0 0;font:600 clamp(20px,1.8vw,26px)/1 var(--display);letter-spacing:-.03em}
+.tile .go{flex:none;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--cream);color:var(--ink);opacity:0;transform:translateY(6px);transition:.3s}
+.tile:hover .go,.tile:focus-visible .go{opacity:1;transform:none}
+.tile .rank{position:absolute;top:14px;left:16px;z-index:2}
+.tile .new{position:absolute;top:12px;right:12px;z-index:2;font:500 11px var(--text);padding:4px 10px;border-radius:999px;background:var(--cream);color:var(--ink)}
+
+/* placeholder art */
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#202126;overflow:hidden}
+.ph span{font:600 clamp(60px,9vw,120px)/1 var(--display);letter-spacing:-.05em;color:var(--cream);opacity:.92}
+.ph::before{content:"";position:absolute;left:10%;right:10%;bottom:22%;height:1px;background:var(--grad);opacity:.8}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:22px var(--g) 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip .n{font-family:var(--mono);font-size:10px;opacity:.6}
+.right-controls{display:flex;gap:8px;align-items:center}
+select{height:34px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 30px 0 14px;font-size:13px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2317181B' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{height:28px;padding:0 12px;border:0;background:transparent;border-radius:999px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;padding:14px var(--g) 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .3s,transform .3s}
+.card:hover{border-color:rgba(23,24,27,.3);box-shadow:0 18px 40px -24px rgba(23,24,27,.35);transform:translateY(-2px)}
+.thumb{position:relative;display:block;aspect-ratio:16/10;background:var(--mist);overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card:hover .thumb img{transform:scale(1.03)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row1{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--mist);white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:#9a9ca8}
+.s-draft i{background:#9a9ca8}.s-in-review i{background:#FD9D23}.s-changes i{background:#F33189}.s-approved i{background:#21a366}.s-live i{background:#627AFF}
+.card h3{margin:0;font:600 24px/1.02 var(--display);letter-spacing:-.03em}
+.card h3 a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.desc{margin:0;font-size:14px;color:var(--slate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note{font-size:13px;padding:8px 12px;border-radius:10px;background:var(--cream);border:1px solid var(--line)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:6px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.actions .btn{height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.actions .open{margin-right:auto}
+
+/* list view */
+.list .grid{grid-template-columns:1fr;gap:0;padding-top:6px}
+.list .card{flex-direction:row;align-items:center;border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent;transform:none!important;box-shadow:none!important}
+.list .card:hover{background:#fff}
+.list .thumb{flex:0 0 120px;aspect-ratio:16/10;border-radius:8px;border:1px solid var(--line);margin:12px 0 12px 4px}
+.list .body{flex-direction:row;align-items:center;gap:20px;padding:12px 8px 12px 20px}
+.list .body .main{flex:1;min-width:0}
+.list .card h3{font-size:20px}
+.list .desc,.list .note{display:none}
+.list .facts{margin:0;padding:0;flex:none;width:260px}
+.list .actions{border:0;padding:0;flex:none}
+.list .row1{justify-content:flex-start}
+
+.empty{padding:80px var(--g);text-align:center}
+.empty h3{font:600 40px/1 var(--display);letter-spacing:-.035em;margin:0 0 10px}
+
+/* dialog */
+dialog{border:0;border-radius:24px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--cream);color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(23,24,27,.55);backdrop-filter:blur(4px)}
+.dlg{padding:32px}
+.dlg h2{margin:0 0 6px;font:600 40px/.9 var(--display);letter-spacing:-.035em}
+.dlg ol{padding-left:20px;margin:20px 0}
+.dlg li{margin-bottom:10px}
+.dlg code,.dlg pre{font-family:var(--mono);font-size:12px;letter-spacing:0}
+.dlg code{background:var(--mist);padding:1px 6px;border-radius:5px}
+.dlg pre{background:var(--ink);color:var(--cream);padding:16px;border-radius:12px;overflow:auto;margin:8px 0 0}
+.dlg .x{float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:999px;font-size:14px;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{padding:0 var(--g) 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:820px){
+ .brand .mono,.top-actions .label{display:none}
+ .search kbd{display:none}
+ .list .facts{display:none}
+ .list .thumb{flex-basis:84px}
+ .list .actions .btn:not(.open){display:none}
+}
+@media (max-width:520px){ .top-in{gap:10px}.brand img{height:11px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="staging hub home"><img src="_ca/ca-wordmark-inline-ink.png" alt="conversion advantage"><span class="mono muted">staging hub</span></a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="search sites, clients, branches…" aria-label="search staging sites" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="top-actions">
+      <a class="btn" id="repo" target="_blank" rel="noopener" aria-label="open repository"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2 4.3 4.3 0 0 1 .1-3.2s1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5a4.3 4.3 0 0 1 .1 3.2 4.7 4.7 0 0 1 1.3 3.2c0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span class="label">repo</span></a>
+      <button class="btn ink key" id="newBtn" type="button"><span aria-hidden="true">+</span><span class="label">new site</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="stats" id="stats" aria-label="summary"></section>
+
+<section class="reel" id="reel" aria-labelledby="reelH">
+  <div class="reel-head">
+    <div><p class="mono" style="margin:0 0 8px;opacity:.6">latest activity</p><h2 id="reelH">recently <span class="grad-text">updated.</span></h2></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="scroll back">←</button><button type="button" id="next" aria-label="scroll forward">→</button></div>
+  </div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="controls" aria-label="filters">
+  <div class="chips" id="clients" role="group" aria-label="filter by client"></div>
+  <div class="right-controls">
+    <select id="status" aria-label="filter by status"></select>
+    <select id="sort" aria-label="sort sites">
+      <option value="updated">recently updated</option>
+      <option value="created">newest site</option>
+      <option value="name">name a–z</option>
+      <option value="client">client</option>
+    </select>
+    <div class="seg" role="group" aria-label="view">
+      <button type="button" data-view="grid" aria-pressed="true">grid</button>
+      <button type="button" data-view="list" aria-pressed="false">list</button>
+    </div>
+  </div>
+</section>
+
+<main id="main"><div class="grid" id="grid"></div></main>
+<div class="foot mono muted"><span id="built"></span><span>conversion advantage @ 2026</span></div>
+
+<dialog id="dlg" aria-labelledby="dlgH">
+  <div class="dlg">
+    <button class="x" type="button" aria-label="close" onclick="this.closest('dialog').close()">✕</button>
+    <p class="mono muted" style="margin:0 0 10px">one branch = one site</p>
+    <h2 id="dlgH">add a <span class="grad-text">site.</span></h2>
+    <ol>
+      <li>in github desktop: <b>current branch → new branch</b>, based on <code>main</code>. the name becomes the url, e.g. <code>knysna-500se-promo</code>.</li>
+      <li>copy the site files into the repo folder, with <code>index.html</code> at the top. keep the <code>.github</code> folder.</li>
+      <li>optional: add a <code>staging.json</code> to label it in this hub:
+<pre id="snippet">{
+  "client": "knysna yacht co",
+  "status": "in review",
+  "note": "waiting on hull photos"
+}</pre>
+        <span class="muted" style="font-size:13px">status: draft · in review · changes · approved · live</span></li>
+      <li>commit, then <b>publish branch</b>. it shows up here in about a minute.</li>
+    </ol>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ink" type="button" id="copySnippet">copy staging.json</button><a class="btn" id="dlgRepo" target="_blank" rel="noopener">open repo</a></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+(() => {
+  const D = DATA || { sites: [], repo: "", base: "", built: new Date().toISOString() };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
+  const now = Date.now();
+  const ago = iso => {
+    const s = Math.max(1, (now - new Date(iso)) / 1000), u = [[31536000, "y"], [2592000, "mo"], [604800, "w"], [86400, "d"], [3600, "h"], [60, " min"]];
+    for (const [n, l] of u) if (s >= n) return Math.floor(s / n) + l + " ago";
+    if (s < 60) return "just now";
+    return "just now";
+  };
+  const day = 86400000;
+  const isNew = s => now - new Date(s.updated) < 2 * day;
+  const isStale = s => now - new Date(s.updated) > 30 * day;
+  const abs = s => D.base ? D.base + s.url : new URL(s.url, location.href).href;
+  const gh = (p) => `https://github.com/${D.repo}${p}`;
+  const initials = s => (s.client || s.title || s.branch).replace(/[^a-z0-9 ]/gi, " ").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toLowerCase();
+  const art = (s, alt) => s.thumb ? `<img src="${esc(s.thumb)}" alt="${esc(alt || "")}" loading="lazy">` : `<div class="ph" aria-hidden="true"><span>${esc(initials(s))}</span></div>`;
+  const statusCls = st => "s-" + (st || "draft").replace(/\s+/g, "-");
+
+  $("#repo").href = gh(""); $("#dlgRepo").href = gh("");
+  $("#built").textContent = `hub rebuilt ${ago(D.built)} · ${D.sites.length} branches`;
+
+  // stats
+  const week = D.sites.filter(s => now - new Date(s.updated) < 7 * day).length;
+  const review = D.sites.filter(s => s.status === "in review" || s.status === "changes").length;
+  const clients = [...new Set(D.sites.map(s => s.client).filter(Boolean))];
+  $("#stats").innerHTML = [
+    [D.sites.length, D.sites.length === 1 ? "staging site" : "staging sites"],
+    [week, "updated this week"],
+    [review, "awaiting review"],
+    [clients.length, clients.length === 1 ? "client" : "clients"]
+  ].map(([n, l]) => `<span class="stat"><b>${n}</b><span class="muted">${l}</span></span>`).join("");
+
+  // carousel
+  const reel = D.sites.slice(0, 10);
+  if (!reel.length) $("#reel").hidden = true;
+  $("#track").innerHTML = reel.map((s, i) => `
+    <a class="tile" href="${esc(s.url)}" aria-label="open ${esc(s.title)}">
+      ${art(s, "")}
+      <span class="rank mono" style="opacity:.85">${String(i + 1).padStart(2, "0")}</span>
+      ${isNew(s) ? '<span class="new">new</span>' : ""}
+      <span class="cap"><span><span class="mono" style="opacity:.7">${esc(s.client || s.branch)} · ${ago(s.updated)}</span><h3>${esc(s.title)}</h3></span><span class="go">open →</span></span>
+    </a>`).join("");
+  const track = $("#track"), step = () => track.clientWidth * .8;
+  $("#prev").onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
+  $("#next").onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
+
+  // filters
+  const state = { q: "", client: "all", status: "all", sort: store.get("hub.sort") || "updated", view: store.get("hub.view") || "grid" };
+  const count = f => D.sites.filter(f).length;
+  const clientList = [["all", "all sites", D.sites.length], ...clients.sort().map(c => [c, c, count(s => s.client === c)])];
+  if (D.sites.some(s => !s.client)) clientList.push(["__none", "unassigned", count(s => !s.client)]);
+  $("#clients").innerHTML = clientList.map(([v, l, n]) => `<button type="button" class="chip" data-client="${esc(v)}" aria-pressed="${v === "all"}">${esc(l)} <span class="n">${n}</span></button>`).join("");
+  const statuses = ["draft", "in review", "changes", "approved", "live"].filter(st => D.sites.some(s => (s.status || "draft") === st));
+  $("#status").innerHTML = `<option value="all">any status</option>` + statuses.map(st => `<option value="${st}">${st}</option>`).join("");
+  $("#sort").value = state.sort;
+
+  const card = s => {
+    const st = s.status || "";
+    return `
+    <article class="card">
+      <a class="thumb" href="${esc(s.url)}" tabindex="-1" aria-hidden="true">${art(s, "")}</a>
+      <div class="body">
+        <div class="main">
+          <div class="row1">
+            <span class="mono muted">${esc(s.client || "unassigned")}</span>
+            ${st ? `<span class="status ${statusCls(st)}"><i></i>${esc(st)}</span>` : (isStale(s) ? `<span class="status"><i></i>stale</span>` : (isNew(s) ? `<span class="status s-live"><i></i>new</span>` : ""))}
+          </div>
+          <h3 style="margin-top:6px"><a href="${esc(s.url)}">${esc(s.title)}</a></h3>
+        </div>
+        ${s.description ? `<p class="desc">${esc(s.description)}</p>` : ""}
+        ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}
+        <div class="facts mono muted">
+          <span title="${esc(new Date(s.updated).toLocaleString())}">updated ${ago(s.updated)}</span>
+          <span>${esc(s.branch)}</span>
+          <span>${s.commits} ${s.commits === 1 ? "commit" : "commits"} · ${s.pages} ${s.pages === 1 ? "page" : "pages"}</span>
+        </div>
+        <div class="actions">
+          <a class="btn ink open" href="${esc(s.url)}">open ↗</a>
+          <button class="btn" type="button" data-copy="${esc(abs(s))}" aria-label="copy link to ${esc(s.title)}">copy link</button>
+          <a class="btn" href="${esc(gh("/tree/" + s.branch))}" target="_blank" rel="noopener" title="${esc(s.message)} · ${esc(s.author)}">branch</a>
+          <a class="btn" href="${esc(gh("/commits/" + s.branch))}" target="_blank" rel="noopener">history</a>
+        </div>
+      </div>
+    </article>`;
+  };
+
+  const render = () => {
+    const q = state.q.trim().toLowerCase();
+    let list = D.sites.filter(s =>
+      (state.client === "all" || (state.client === "__none" ? !s.client : s.client === state.client)) &&
+      (state.status === "all" || (s.status || "draft") === state.status) &&
+      (!q || [s.title, s.branch, s.client, s.description, s.message, s.author, s.note, s.status].join(" ").toLowerCase().includes(q)));
+    const by = { updated: (a, b) => b.updated.localeCompare(a.updated), created: (a, b) => b.created.localeCompare(a.created), name: (a, b) => a.title.localeCompare(b.title), client: (a, b) => (a.client || "~").localeCompare(b.client || "~") || b.updated.localeCompare(a.updated) };
+    list.sort(by[state.sort]);
+    document.body.classList.toggle("list", state.view === "list");
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+    $("#grid").innerHTML = list.length ? list.map(card).join("") :
+      `<div class="empty" style="grid-column:1/-1"><h3>${D.sites.length ? "nothing matches." : "no sites yet."}</h3><p class="muted">${D.sites.length ? "try another search or clear the filters." : "create a branch from main and push it."}</p></div>`;
+  };
+
+  $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("#clients").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    state.client = b.dataset.client;
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    render();
+  });
+  $("#status").addEventListener("change", e => { state.status = e.target.value; render(); });
+  $("#sort").addEventListener("change", e => { state.sort = e.target.value; store.set("hub.sort", state.sort); render(); });
+  document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.view = b.dataset.view; store.set("hub.view", state.view); render(); });
+
+  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 1800); };
+  const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast("link copied"); } catch (e) { prompt("copy this link", txt); } };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy); });
+  $("#newBtn").onclick = () => $("#dlg").showModal();
+  $("#copySnippet").onclick = async () => { try { await navigator.clipboard.writeText($("#snippet").textContent); toast("staging.json copied"); } catch (e) {} };
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== $("#q") && !$("#dlg").open) { e.preventDefault(); $("#q").focus(); }
+    if (e.key === "Escape" && document.activeElement === $("#q")) { $("#q").value = ""; state.q = ""; render(); $("#q").blur(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -39,7 +39,13 @@ jobs:
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
           touch _site/.nojekyll
 
-      - name: Build the branded index page (always uses main's latest design)
+      - name: Install screenshot tool (for sites without a share image)
+        continue-on-error: true
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Build the staging hub (always uses main's latest design)
         run: |
           mkdir -p /tmp/idx
           git archive origin/main .github/staging-index | tar -x -C /tmp/idx
